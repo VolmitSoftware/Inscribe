@@ -276,7 +276,7 @@ public final class LanguageService implements AutoCloseable {
     }
 
     public void send(CommandSender sender, String key, MessageArgs arguments) {
-        ComponentMessenger.send(sender, ComponentText.markup("<#E8B65B>Inscribe</#E8B65B> <#4AA89F>›</#4AA89F> ")
+        ComponentMessenger.send(sender, ComponentText.markup("<gradient:#E8B65B:#4AA89F><bold>Inscribe</bold></gradient> <dark_gray>›</dark_gray> ")
                 .append(render(sender, (TextKey) CATALOG.require(key), arguments)));
     }
 

@@ -30,7 +30,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 public final class ConfigService implements AutoCloseable {
-    private static final String FILE_NAME = "config.toml";
+    private static final String FILE_NAME = "inscribe.toml";
     private static final long MAX_BYTES = 2L * 1024L * 1024L;
     private static final long TICK_MILLIS = 250L;
     private static final String MISSING = "\u0000missing";

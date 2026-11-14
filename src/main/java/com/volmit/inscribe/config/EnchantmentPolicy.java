@@ -1,6 +1,11 @@
 package com.volmit.inscribe.config;
 
-public record EnchantmentPolicy(boolean enabled, double cost, boolean perLevel, Currency currency) {
+import art.arcane.volmlib.util.config.ConfigDoc;
+
+public record EnchantmentPolicy(@ConfigDoc("Allow this enchantment to transfer.") boolean enabled,
+                                @ConfigDoc("Extraction fee.") double cost,
+                                @ConfigDoc("Multiply the fee by the level.") boolean perLevel,
+                                @ConfigDoc("EXPERIENCE or MONEY.") Currency currency) {
     public static final int MAX_COST = 1_000_000;
 
     EnchantmentPolicy validated(String path) {

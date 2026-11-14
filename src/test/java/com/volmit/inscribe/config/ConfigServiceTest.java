@@ -157,7 +157,7 @@ final class ConfigServiceTest {
         service.reload();
         RejectedFileException cost = assertThrows(RejectedFileException.class,
                 () -> service.update(candidate -> candidate.pricing.extractionCost = -1));
-        assertEquals("config.toml", cost.file());
+        assertEquals("inscribe.toml", cost.file());
         assertEquals("pricing.extractionCost must be between 0 and 1000000", cost.reason());
         RejectedFileException material = assertThrows(RejectedFileException.class,
                 () -> service.update(candidate -> candidate.transfers.applicationMaterials = List.of("NOT_A_MATERIAL")));
@@ -206,7 +206,7 @@ final class ConfigServiceTest {
             assertEquals(1, records.size());
             assertEquals(Level.SEVERE, records.getFirst().getLevel());
             assertNotNull(records.getFirst().getThrown());
-            assertEquals("Rejected config.toml (pricing.extractionCost must be between 0 and 1000000); the last known good settings remain active.",
+            assertEquals("Rejected inscribe.toml (pricing.extractionCost must be between 0 and 1000000); the last known good settings remain active.",
                     records.getFirst().getMessage());
             assertEquals(List.of(false), outcomes);
             assertEquals(100, service.runtime().extractionCost());
