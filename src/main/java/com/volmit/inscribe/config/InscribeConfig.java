@@ -58,7 +58,7 @@ public final class InscribeConfig {
     }
 
     public static final class Debug {
-        @ConfigDoc("Allow /inscribe debug dump upload=true.")
+        @ConfigDoc("Allow /inscribe debug dump to upload reports. Use upload=false to save a report locally.")
         public boolean uploadEnabled = true;
     }
 
@@ -75,9 +75,9 @@ public final class InscribeConfig {
         public List<String> extractionMaterials = List.of();
         @ConfigDoc("Items that allow application. Empty allows all.")
         public List<String> applicationMaterials = List.of();
-        @ConfigDoc("Extracted book name, with & colors and %player%. Empty keeps the vanilla name.")
+        @ConfigDoc("Extracted book name, with MiniMessage and %player%. Empty keeps the vanilla name.")
         public String bookName = "";
-        @ConfigDoc("Extracted book lore, up to 20 lines. Empty adds none.")
+        @ConfigDoc("Extracted book lore, up to 20 lines, with MiniMessage and %player%. Empty adds none.")
         public List<String> bookLore = List.of();
     }
 

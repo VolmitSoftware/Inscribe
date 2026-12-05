@@ -82,7 +82,7 @@ public final class InscribeMessages {
         builder.add(TextKey.of("command.description.debug", "Diagnostic tools"));
         builder.add(TextKey.of("command.description.version", "Show the installed version"));
         builder.add(TextKey.of("command.description.debug_dump", "Save a diagnostic report"));
-        builder.add(TextKey.of("command.parameter.upload", "Upload only when explicitly enabled."));
+        builder.add(TextKey.of("command.parameter.upload", "Upload the report when public uploads are enabled"));
         return builder.build();
     }
 }

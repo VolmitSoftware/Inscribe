@@ -95,14 +95,14 @@ public final class ConfigEditorLayout {
         settings.put("hotReload.cooldownMillis", new Setting(TextKey.of("setting.hotReload.cooldownMillis.name", "Quiet period"),
                 TextKey.of("setting.hotReload.cooldownMillis.description", "Milliseconds a file must stay unchanged before it applies."), Material.REPEATER, 2, MILLIS));
         add(settings, "hotReload.notifyOperators", "Operator notices", "Show applied or rejected file changes in the action bar.", Material.BELL, 3);
-        add(settings, "debug.uploadEnabled", "Diagnostic uploads", "Allow uploads only when explicitly requested.", Material.PAPER, 0);
+        add(settings, "debug.uploadEnabled", "Diagnostic uploads", "Allow diagnostic reports to upload publicly. Use upload=false to save a report locally.", Material.PAPER, 0);
         add(settings, "transfers.allowCreative", "Creative mode", "Allow transfers in creative mode.", Material.GRASS_BLOCK, 0);
         add(settings, "transfers.allowUnsafe", "Above-maximum levels", "Keep higher levels; compatibility and conflicts still apply.", Material.ANVIL, 1);
         add(settings, "transfers.mergeEqualLevels", "Merge equal levels", "Combine equal book and item levels into the next level, like an anvil.", Material.EXPERIENCE_BOTTLE, 2);
         add(settings, "transfers.increaseRepairCost", "Raise repair cost", "Increase the item's repair cost when a book is applied, like an anvil.", Material.CHIPPED_ANVIL, 3);
         add(settings, "transfers.extractionMaterials", "Extraction materials", "Allowed item materials; an empty list allows eligible items.", Material.DIAMOND_PICKAXE, 4);
         add(settings, "transfers.applicationMaterials", "Application materials", "Allowed item materials; an empty list allows compatible items.", Material.DIAMOND_SWORD, 5);
-        add(settings, "transfers.bookName", "Extracted book name", "Empty uses the vanilla name. Color formatting is supported.", Material.NAME_TAG, 6);
+        add(settings, "transfers.bookName", "Extracted book name", "Empty uses the vanilla name. MiniMessage formatting is supported.", Material.NAME_TAG, 6);
         add(settings, "transfers.bookLore", "Extracted book lore", "Up to 20 lines, 512 characters each. Empty adds no lore.", Material.BOOK, 7);
         add(settings, "pricing.currency", "Currency", "EXPERIENCE uses raw points. MONEY requires Vault.", Material.GOLD_INGOT, 0);
         add(settings, "pricing.extractionCost", "Extraction fee", "Default cost per selected enchantment, in points or money.", Material.EXPERIENCE_BOTTLE, 1);

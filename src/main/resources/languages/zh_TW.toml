@@ -233,7 +233,7 @@ config = "編輯 Inscribe 設定"
 status = "顯示設定、開啟的選單和相容性"
 
 [command.parameter]
-upload = "僅在明確允許時上傳。"
+upload = "啟用公開上傳時上傳報告"
 
 [setting.general.enabled]
 name = "啟用"
@@ -285,7 +285,7 @@ description = "在伺服器記錄檔中顯示外掛橫幅。"
 
 [setting.debug.uploadEnabled]
 name = "診斷上傳"
-description = "僅在明確要求時允許上傳。"
+description = "允許公開上傳診斷報告。使用 upload=false 將報告儲存在本機。"
 
 [setting.transfers.extractionMaterials]
 name = "提取材料"
@@ -297,7 +297,7 @@ description = "允許的物品材料；空清單允許相容物品。"
 
 [setting.transfers.bookName]
 name = "提取的附魔書名稱"
-description = "留空使用原版名稱。支援色彩格式。"
+description = "留空使用原版名稱。支援 MiniMessage 格式。"
 
 [setting.transfers.bookLore]
 name = "提取的附魔書描述"

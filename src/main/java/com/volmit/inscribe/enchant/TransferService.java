@@ -8,7 +8,6 @@ import com.volmit.inscribe.config.RuntimeConfig;
 import com.volmit.inscribe.localization.LanguageService;
 import com.volmit.inscribe.presentation.InscribePresentation;
 import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
@@ -453,7 +452,7 @@ public final class TransferService implements Listener, AutoCloseable {
     }
 
     private static String color(String value) {
-        return ChatColor.translateAlternateColorCodes('&', value);
+        return ComponentText.markup(value).legacy();
     }
 
     private String cost(Player player, EnchantmentPlan.Cost cost) {

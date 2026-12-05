@@ -233,7 +233,7 @@ config = "עריכת הגדרות Inscribe"
 status = "הצגת הגדרות, תפריטים פתוחים ותאימות"
 
 [command.parameter]
-upload = "העלאה רק כשהיא מופעלת במפורש."
+upload = "העלאת הדוח כאשר העלאות ציבוריות מופעלות"
 
 [setting.general.enabled]
 name = "פעיל"
@@ -285,7 +285,7 @@ description = "להציג את כרזת התוסף ביומן השרת."
 
 [setting.debug.uploadEnabled]
 name = "העלאת אבחון"
-description = "לאפשר העלאות רק לפי בקשה מפורשת."
+description = "מתן אפשרות להעלות דוחות אבחון באופן ציבורי. יש להשתמש ב-upload=false כדי לשמור דוח מקומית."
 
 [setting.transfers.extractionMaterials]
 name = "חומרי חילוץ"
@@ -297,7 +297,7 @@ description = "חומרים מותרים; רשימה ריקה מאפשרת פר�
 
 [setting.transfers.bookName]
 name = "שם הספר שחולץ"
-description = "ערך ריק משתמש בשם המקורי. עיצוב צבעים נתמך."
+description = "ערך ריק משתמש בשם המקורי. עיצוב MiniMessage נתמך."
 
 [setting.transfers.bookLore]
 name = "תיאור הספר שחולץ"

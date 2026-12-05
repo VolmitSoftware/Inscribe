@@ -233,7 +233,7 @@ config = "Inscribe-instellingen bewerken"
 status = "Instellingen, open menu's en compatibiliteit tonen"
 
 [command.parameter]
-upload = "Alleen uploaden als dit uitdrukkelijk is toegestaan."
+upload = "Het rapport uploaden wanneer openbare uploads zijn ingeschakeld"
 
 [setting.general.enabled]
 name = "Ingeschakeld"
@@ -285,7 +285,7 @@ description = "Pluginbanner in het serverlog tonen."
 
 [setting.debug.uploadEnabled]
 name = "Diagnoseuploads"
-description = "Uploads alleen toestaan wanneer uitdrukkelijk gevraagd."
+description = "Sta toe dat diagnoserapporten openbaar worden geüpload. Gebruik upload=false om een rapport lokaal op te slaan."
 
 [setting.transfers.extractionMaterials]
 name = "Extractiematerialen"
@@ -297,7 +297,7 @@ description = "Toegestane materialen; een lege lijst staat compatibele voorwerpe
 
 [setting.transfers.bookName]
 name = "Naam van geëxtraheerd boek"
-description = "Leeg gebruikt de standaardnaam uit vanilla. Kleuropmaak wordt ondersteund."
+description = "Leeg gebruikt de standaardnaam uit vanilla. MiniMessage-opmaak wordt ondersteund."
 
 [setting.transfers.bookLore]
 name = "Beschrijving van geëxtraheerd boek"

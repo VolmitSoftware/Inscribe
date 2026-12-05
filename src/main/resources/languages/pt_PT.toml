@@ -233,7 +233,7 @@ config = "Editar as definições do Inscribe"
 status = "Mostrar definições, menus abertos e compatibilidade"
 
 [command.parameter]
-upload = "Enviar apenas quando expressamente permitido."
+upload = "Enviar o relatório quando os envios públicos estiverem ativados"
 
 [setting.general.enabled]
 name = "Ativado"
@@ -285,7 +285,7 @@ description = "Mostrar a faixa do plugin no registo do servidor."
 
 [setting.debug.uploadEnabled]
 name = "Envio de diagnósticos"
-description = "Permitir envios apenas quando explicitamente pedidos."
+description = "Permitir que os relatórios de diagnóstico sejam enviados publicamente. Usa upload=false para guardar um relatório localmente."
 
 [setting.transfers.extractionMaterials]
 name = "Materiais de extração"
@@ -297,7 +297,7 @@ description = "Materiais de item permitidos; uma lista vazia permite os itens co
 
 [setting.transfers.bookName]
 name = "Nome do livro extraído"
-description = "Se estiver vazio, usa o nome vanilla. Aceita formatação de cores."
+description = "Se estiver vazio, usa o nome vanilla. Aceita formatação MiniMessage."
 
 [setting.transfers.bookLore]
 name = "Descrição do livro extraído"

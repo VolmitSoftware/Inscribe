@@ -64,10 +64,10 @@ final class CommandServiceTest {
             when(sender.hasPermission("inscribe.debug")).thenReturn(true);
             service.onCommand(sender, null, "inscribe", new String[]{"debug", "dump"});
             assertEquals(1, calls.get());
-            assertFalse(upload.get());
-            service.onCommand(sender, null, "inscribe", new String[]{"debug", "dump", "upload=true"});
-            assertEquals(2, calls.get());
             assertTrue(upload.get());
+            service.onCommand(sender, null, "inscribe", new String[]{"debug", "dump", "upload=false"});
+            assertEquals(2, calls.get());
+            assertFalse(upload.get());
             assertEquals(List.of("dump"), service.onTabComplete(sender, null, "inscribe", new String[]{"debug", ""}));
         }
     }
@@ -139,7 +139,7 @@ final class CommandServiceTest {
             String rendered = String.join("\n", DirectorMiniMenu.render(page, InscribePresentation.theme(), language.directorResolver()));
             assertFalse(rendered.isBlank());
             if (!path.isEmpty()) {
-                assertTrue(rendered.contains("Upload only when explicitly enabled."));
+                assertTrue(rendered.contains("Upload the report when public uploads are enabled"));
             }
         }
     }

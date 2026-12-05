@@ -233,7 +233,7 @@ config = "Edytuj ustawienia Inscribe"
 status = "Pokaż ustawienia, otwarte menu i zgodność"
 
 [command.parameter]
-upload = "Prześlij tylko po wyraźnym zezwoleniu."
+upload = "Prześlij raport, gdy publiczne przesyłanie jest włączone"
 
 [setting.general.enabled]
 name = "Włączone"
@@ -285,7 +285,7 @@ description = "Pokazuj baner wtyczki w dzienniku serwera."
 
 [setting.debug.uploadEnabled]
 name = "Przesyłanie diagnostyki"
-description = "Zezwalaj na przesyłanie tylko na wyraźne żądanie."
+description = "Zezwalaj na publiczne przesyłanie raportów diagnostycznych. Użyj upload=false, aby zapisać raport lokalnie."
 
 [setting.transfers.extractionMaterials]
 name = "Materiały wyodrębniania"
@@ -297,7 +297,7 @@ description = "Dozwolone materiały przedmiotów; pusta lista dopuszcza zgodne p
 
 [setting.transfers.bookName]
 name = "Nazwa wyodrębnionej księgi"
-description = "Pusta wartość oznacza nazwę z vanilli. Obsługuje formatowanie kolorów."
+description = "Pusta wartość oznacza nazwę z vanilli. Obsługuje formatowanie MiniMessage."
 
 [setting.transfers.bookLore]
 name = "Opis wyodrębnionej księgi"

@@ -233,7 +233,7 @@ config = "Modifica le impostazioni di Inscribe"
 status = "Mostra impostazioni, menu aperti e compatibilità"
 
 [command.parameter]
-upload = "Carica solo se esplicitamente consentito."
+upload = "Carica il rapporto quando i caricamenti pubblici sono abilitati"
 
 [setting.general.enabled]
 name = "Abilitato"
@@ -285,7 +285,7 @@ description = "Mostra il banner del plugin nel registro del server."
 
 [setting.debug.uploadEnabled]
 name = "Caricamento diagnostica"
-description = "Consenti caricamenti solo su richiesta esplicita."
+description = "Consenti il caricamento pubblico dei rapporti diagnostici. Usa upload=false per salvare un rapporto localmente."
 
 [setting.transfers.extractionMaterials]
 name = "Materiali di estrazione"
@@ -297,7 +297,7 @@ description = "Materiali consentiti per gli oggetti; un elenco vuoto permette gl
 
 [setting.transfers.bookName]
 name = "Nome del libro estratto"
-description = "Vuoto usa il nome vanilla. Supporta la formattazione dei colori."
+description = "Vuoto usa il nome vanilla. Supporta la formattazione MiniMessage."
 
 [setting.transfers.bookLore]
 name = "Descrizione del libro estratto"

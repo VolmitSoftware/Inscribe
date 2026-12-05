@@ -233,7 +233,7 @@ config = "Inscribe-Einstellungen bearbeiten"
 status = "Einstellungen, offene Menüs und Kompatibilität anzeigen"
 
 [command.parameter]
-upload = "Nur bei ausdrücklicher Freigabe hochladen."
+upload = "Den Bericht hochladen, wenn öffentliche Uploads aktiviert sind"
 
 [command.feedback]
 files_applied = "&aÜbernommen:&7 Änderungen an Konfigurations- und Sprachdateien."
@@ -273,7 +273,7 @@ description = "Erlaubte Materialien; eine leere Liste erlaubt kompatible Gegenst
 
 [setting.transfers.bookName]
 name = "Name extrahierter Bücher"
-description = "Leer verwendet den Vanilla-Namen. Farbformatierung wird unterstützt."
+description = "Leer verwendet den Vanilla-Namen. MiniMessage-Formatierung wird unterstützt."
 
 [setting.transfers.bookLore]
 name = "Beschreibung extrahierter Bücher"
@@ -349,7 +349,7 @@ description = "Startausgabe."
 
 [setting.debug.uploadEnabled]
 name = "Diagnose-Uploads"
-description = "Uploads nur auf ausdrückliche Anforderung erlauben."
+description = "Öffentliche Uploads von Diagnoseberichten erlauben. Mit upload=false wird ein Bericht lokal gespeichert."
 
 [setting.debug]
 name = "Diagnose"

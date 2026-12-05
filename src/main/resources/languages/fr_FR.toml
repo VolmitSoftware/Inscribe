@@ -233,7 +233,7 @@ config = "Modifier les paramètres d’Inscribe"
 status = "Afficher les paramètres, les menus ouverts et la compatibilité"
 
 [command.parameter]
-upload = "Envoyer uniquement si explicitement autorisé."
+upload = "Téléverser le rapport lorsque les envois publics sont activés"
 
 [setting.general.enabled]
 name = "Activé"
@@ -285,7 +285,7 @@ description = "Afficher la bannière du plugin dans le journal du serveur."
 
 [setting.debug.uploadEnabled]
 name = "Envoi des diagnostics"
-description = "Autoriser les envois uniquement sur demande explicite."
+description = "Autoriser l’envoi public des rapports de diagnostic. Utilisez upload=false pour enregistrer un rapport localement."
 
 [setting.transfers.extractionMaterials]
 name = "Matériaux d’extraction"
@@ -297,7 +297,7 @@ description = "Matériaux d’objet autorisés ; une liste vide autorise les obj
 
 [setting.transfers.bookName]
 name = "Nom du livre extrait"
-description = "Vide utilise le nom vanilla. Le formatage des couleurs est pris en charge."
+description = "Vide utilise le nom vanilla. Le formatage MiniMessage est pris en charge."
 
 [setting.transfers.bookLore]
 name = "Description du livre extrait"

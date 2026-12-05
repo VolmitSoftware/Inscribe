@@ -233,7 +233,7 @@ config = "Muokkaa Inscriben asetuksia"
 status = "Näytä asetukset, avoimet valikot ja yhteensopivuus"
 
 [command.parameter]
-upload = "Lähetä vain erikseen sallittaessa."
+upload = "Lähetä raportti, kun julkiset lähetykset ovat käytössä"
 
 [setting.general.enabled]
 name = "Käytössä"
@@ -285,7 +285,7 @@ description = "Näytä lisäosan banneri palvelimen lokissa."
 
 [setting.debug.uploadEnabled]
 name = "Diagnostiikan lähetys"
-description = "Salli lähetykset vain nimenomaisesta pyynnöstä."
+description = "Salli vianmääritysraporttien julkinen lähetys. Tallenna raportti paikallisesti käyttämällä upload=false."
 
 [setting.transfers.extractionMaterials]
 name = "Erottamismateriaalit"
@@ -297,7 +297,7 @@ description = "Sallitut esinemateriaalit; tyhjä lista sallii yhteensopivat esin
 
 [setting.transfers.bookName]
 name = "Erotetun kirjan nimi"
-description = "Tyhjänä käytetään vanillan nimeä. Värimuotoilu on tuettu."
+description = "Tyhjänä käytetään vanillan nimeä. MiniMessage-muotoilu on tuettu."
 
 [setting.transfers.bookLore]
 name = "Erotetun kirjan kuvaus"

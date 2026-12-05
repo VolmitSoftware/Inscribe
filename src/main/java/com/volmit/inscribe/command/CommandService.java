@@ -279,7 +279,7 @@ public final class CommandService implements CommandExecutor, TabCompleter, Auto
         }
 
         @Director(name = "dump", sync = true, description = "Save a diagnostic report", descriptionKey = "command.description.debug_dump")
-        public void dump(@Param(name = "upload", defaultValue = "false", description = "Upload only when explicitly enabled.", descriptionKey = "command.parameter.upload") boolean upload,
+        public void dump(@Param(name = "upload", defaultValue = "true", description = "Upload the report when public uploads are enabled", descriptionKey = "command.parameter.upload") boolean upload,
                          @Param(name = "sender", contextual = true) CommandSender sender) {
             service.debug.accept(sender, upload);
         }

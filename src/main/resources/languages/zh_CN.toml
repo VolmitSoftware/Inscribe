@@ -233,7 +233,7 @@ config = "编辑 Inscribe 设置"
 status = "显示设置、打开的菜单和兼容性"
 
 [command.parameter]
-upload = "仅在明确允许时上传。"
+upload = "启用公开上传时上传报告"
 
 [setting.general.enabled]
 name = "启用"
@@ -285,7 +285,7 @@ description = "在服务器日志中显示插件横幅。"
 
 [setting.debug.uploadEnabled]
 name = "诊断上传"
-description = "仅在明确请求时允许上传。"
+description = "允许公开上传诊断报告。使用 upload=false 将报告保存到本地。"
 
 [setting.transfers.extractionMaterials]
 name = "提取材料"
@@ -297,7 +297,7 @@ description = "允许的物品材料；空列表允许兼容物品。"
 
 [setting.transfers.bookName]
 name = "提取的附魔书名称"
-description = "留空使用原版名称。支持颜色格式。"
+description = "留空使用原版名称。支持 MiniMessage 格式。"
 
 [setting.transfers.bookLore]
 name = "提取的附魔书描述"

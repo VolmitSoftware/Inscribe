@@ -233,7 +233,7 @@ config = "Redaguoti Inscribe nustatymus"
 status = "Rodyti nustatymus, atidarytus meniu ir suderinamumą"
 
 [command.parameter]
-upload = "Įkelti tik aiškiai leidus."
+upload = "Įkelti ataskaitą, kai įjungtas viešas įkėlimas"
 
 [setting.general.enabled]
 name = "Įjungta"
@@ -285,7 +285,7 @@ description = "Rodyti papildinio juostą serverio žurnale."
 
 [setting.debug.uploadEnabled]
 name = "Diagnostikos įkėlimas"
-description = "Leisti įkėlimą tik gavus aiškų prašymą."
+description = "Leisti viešai įkelti diagnostikos ataskaitas. Naudokite upload=false, kad ataskaita būtų išsaugota vietoje."
 
 [setting.transfers.extractionMaterials]
 name = "Ištraukimo medžiagos"
@@ -297,7 +297,7 @@ description = "Leidžiamos daiktų medžiagos; tuščias sąrašas leidžia sude
 
 [setting.transfers.bookName]
 name = "Ištrauktos knygos pavadinimas"
-description = "Jei tuščia, naudojamas vanilla pavadinimas. Palaikomas spalvų formatavimas."
+description = "Jei tuščia, naudojamas vanilla pavadinimas. Palaikomas MiniMessage formatavimas."
 
 [setting.transfers.bookLore]
 name = "Ištrauktos knygos aprašas"
