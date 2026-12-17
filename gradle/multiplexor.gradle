@@ -1,0 +1,24 @@
+afterEvaluate {
+    File packedArchive = tasks.named('packedJar').get().outputJar.get().asFile
+    rootProject.ext.multiplexor = [
+        schema: 1,
+        id: 'inscribe',
+        name: 'Inscribe',
+        sourceDependencies: ['volmlib'],
+        targets: [[
+            id: 'bukkit',
+            tasks: ['build'],
+            arguments: [],
+            java: 25,
+            memoryMiB: 4096,
+            workers: 2,
+            dependsOn: [],
+            artifacts: [[
+                path: relativePath(packedArchive),
+                role: 'runtime',
+                platforms: ['plugin'],
+                minecraftVersions: [bukkitMinecraftRange.toString()]
+            ]]
+        ]]
+    ]
+}

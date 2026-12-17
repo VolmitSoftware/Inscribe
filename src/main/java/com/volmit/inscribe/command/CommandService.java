@@ -191,7 +191,7 @@ public final class CommandService implements CommandExecutor, TabCompleter, Auto
                         .trusted("metrics", state(sender, current.metricsEnabled()))
                         .trusted("updates", state(sender, current.updateNotifications())).build()),
                 entry(sender, "status.compatibility", MessageArgs.builder()
-                        .untrusted("range", "26.1-26.3")
+                        .untrusted("range", "26.1-26.4")
                         .untrusted("scheduler", FoliaScheduler.isFolia(plugin) ? "Folia region" : "Bukkit main-thread").build()));
         String title = language.render(sender, key("status.header"), MessageArgs.empty()).plain();
         DirectorMiniMenu.deliverContent(sender, new DirectorMiniMenu.ContentMenu(title, "/inscribe status", "/inscribe",

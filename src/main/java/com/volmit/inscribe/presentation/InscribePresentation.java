@@ -51,7 +51,7 @@ public final class InscribePresentation {
         return List.of("Inscribe | Enchantment extraction and application",
                 "Version: " + version + " | By VolmitSoftware",
                 "Server: " + server,
-                "Minecraft: 26.1-26.3 | Java: " + javaVersion + " (minimum 25)",
+                "Minecraft: 26.1-26.4 | Java: " + javaVersion + " (minimum 25)",
                 "Started: " + date + " | Ready in " + elapsedMillis + " ms",
                 "https://volmitsoftware.com | /inscribe");
     }

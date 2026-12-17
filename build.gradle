@@ -1,3 +1,4 @@
+import art.arcane.volmit.packaging.PackedJar
 import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
 import org.gradle.api.tasks.TaskProvider
 import org.gradle.api.attributes.Usage
@@ -29,6 +30,7 @@ tasks.named('slimJar').get()
 
 group = 'com.volmit'
 version = '2.0.0'
+ext.bukkitMinecraftRange = providers.gradleProperty('bukkitMinecraftRange').getOrElse('26.1-26.4')
 
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(25)
@@ -117,8 +119,10 @@ tasks.withType(JavaCompile).configureEach {
 
 Map<String, String> additionalApis = [
     Paper261: 'io.papermc.paper:paper-api:26.1.2.build.74-stable',
-    Paper263: 'io.papermc.paper:paper-api:26.3.build.140-beta',
-    Spigot263: 'org.spigotmc:spigot-api:26.3-R0.1-SNAPSHOT'
+    Paper263: 'io.papermc.paper:paper-api:26.3.build.277-stable',
+    Spigot263: 'org.spigotmc:spigot-api:26.3-R0.1-SNAPSHOT',
+    Paper264: 'io.papermc.paper:paper-api:26.4.build.71-alpha',
+    Spigot264: 'org.spigotmc:spigot-api:26.4-R0.1-SNAPSHOT'
 ]
 additionalApis.each { String target, String coordinate ->
     Configuration compatibility = configurations.create("api${target}") {
@@ -302,8 +306,8 @@ tasks.register('buildSwiftSwamp', Copy) {
     group = 'development'
     description = 'Builds, verifies, and stages Inscribe in the workspace BUILDS directory.'
     outputs.upToDateWhen { false }
-    dependsOn('check', 'shadowJar')
-    from(tasks.named('shadowJar').flatMap { it.archiveFile })
+    dependsOn('check', 'packedJar')
+    from(tasks.named('packedJar', PackedJar).flatMap { PackedJar archive -> archive.outputJar })
     into(providers.gradleProperty('buildsDirectory').orElse('../BUILDS'))
     rename { String ignored -> 'Inscribe.jar' }
 }
@@ -327,10 +331,10 @@ tasks.named('processTestResources').configure { exclude('plugin.yml') }
 pluginPackaging {
     artifacts {
         create('distribution') {
-            taskName = 'shadowJar'
-            maximumBytes = 7500000
+            packed = true
+            packedMaximumBootstrapClasses = 79
+            maximumBytes = 430000
             prunePrefixes = ['com/volmit/inscribe/libs/volmlib/']
-            keepPrefixes = []
             requiredEntries = ['plugin.yml', 'com/volmit/inscribe/Inscribe.class', 'inscribe-language-source.properties', 'inscribe-release.properties',
                                'slimjar.dat', 'slimjar-resolutions.dat',
                                'com/volmit/inscribe/libs/slimjar/app/builder/SpigotApplicationBuilder.class', 'com/volmit/inscribe/metrics/Metrics.class']
@@ -353,15 +357,17 @@ tasks.named('packagingTest', Test).configure {
     classpath = files(sourceSets.test.runtimeClasspath.filter { File dependency ->
         !dependency.name.startsWith('paper-api-') && !dependency.name.startsWith('mockbukkit-')
     }) + configurations.apiPaper261
-    inputs.files(configurations.apiPaper263, configurations.apiSpigot263, configurations.apiPaper261, configurations.currentPaperCompatibility, configurations.currentSpigotCompatibility)
+    inputs.files(configurations.apiPaper264, configurations.apiSpigot264, configurations.apiPaper263, configurations.apiSpigot263, configurations.apiPaper261, configurations.currentPaperCompatibility, configurations.currentSpigotCompatibility)
     doFirst {
         Map<String, File> apiJars = [
             'serverLinkage.api.spigot.baseline': sourceSets.main.compileClasspath.files.find { File dependency -> dependency.name.startsWith('spigot-api-') },
             'serverLinkage.api.paper.261': configurations.apiPaper261.files.find { File dependency -> dependency.name.startsWith('paper-api-') },
             'serverLinkage.api.paper.262': configurations.currentPaperCompatibility.files.find { File dependency -> dependency.name.startsWith('paper-api-') },
             'serverLinkage.api.spigot.262': configurations.currentSpigotCompatibility.files.find { File dependency -> dependency.name.startsWith('spigot-api-') },
-            'serverLinkage.api.paper.current': configurations.apiPaper263.files.find { File dependency -> dependency.name.startsWith('paper-api-') },
-            'serverLinkage.api.spigot.current': configurations.apiSpigot263.files.find { File dependency -> dependency.name.startsWith('spigot-api-') }
+            'serverLinkage.api.paper.263': configurations.apiPaper263.files.find { File dependency -> dependency.name.startsWith('paper-api-') },
+            'serverLinkage.api.spigot.263': configurations.apiSpigot263.files.find { File dependency -> dependency.name.startsWith('spigot-api-') },
+            'serverLinkage.api.paper.current': configurations.apiPaper264.files.find { File dependency -> dependency.name.startsWith('paper-api-') },
+            'serverLinkage.api.spigot.current': configurations.apiSpigot264.files.find { File dependency -> dependency.name.startsWith('spigot-api-') }
         ]
         apiJars.each { String property, File api ->
             if (api == null) { throw new GradleException("Missing server API: ${property}") }
@@ -402,3 +408,5 @@ TaskProvider<WriteProperties> releaseManifest = tasks.register('generateReleaseM
     property('configured', updateConfigured)
 }
 tasks.named('processResources').configure { from(releaseManifest) }
+
+apply from: 'gradle/multiplexor.gradle'

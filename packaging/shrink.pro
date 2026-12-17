@@ -4,3 +4,6 @@
 }
 -keep class com.volmit.inscribe.metrics.Metrics { *; }
 -keep class com.volmit.inscribe.metrics.Metrics$* { *; }
+-keep class com.volmit.inscribe.libs.volmlib.integration.ReloadAware { *; }
+-keep class com.volmit.inscribe.libs.volmlib.integration.ReloadAware$* { *; }
+-keep class com.volmit.inscribe.libs.volmlib.integration.ReloadPreparation { *; }
