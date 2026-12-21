@@ -1,4 +1,3 @@
-import art.arcane.volmit.packaging.PackedJar
 import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
 import org.gradle.api.tasks.TaskProvider
 import org.gradle.api.attributes.Usage
@@ -158,7 +157,7 @@ slimJar {
 }
 
 tasks.named('shadowJar').configure {
-    archiveClassifier.set('')
+    archiveFileName.set("${rootProject.name} v${project.version} [CraftBukkit] ${bukkitMinecraftRange}.jar")
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     minimize {
         exclude(dependency('de.crazydev22.slimjar.helper:.*:.*'))
@@ -302,12 +301,15 @@ tasks.named('check').configure {
     dependsOn('compileCurrentPaperCompatibility', 'compileCurrentSpigotCompatibility', 'verifyJava25Artifact')
 }
 
+// VolmLib registers packedJar after project evaluation.
+def distributionJar = providers.provider { tasks.named('packedJar').get().outputJar.get().asFile }
+
 tasks.register('buildSwiftSwamp', Copy) {
     group = 'development'
     description = 'Builds, verifies, and stages Inscribe in the workspace BUILDS directory.'
     outputs.upToDateWhen { false }
     dependsOn('check', 'packedJar')
-    from(tasks.named('packedJar', PackedJar).flatMap { PackedJar archive -> archive.outputJar })
+    from(distributionJar)
     into(providers.gradleProperty('buildsDirectory').orElse('../BUILDS'))
     rename { String ignored -> 'Inscribe.jar' }
 }
@@ -318,7 +320,9 @@ publishing {
     publications {
         inscribe(MavenPublication) {
             artifactId = 'inscribe'
-            artifact(tasks.named('shadowJar'))
+            artifact(distributionJar) {
+                builtBy('packedJar')
+            }
             artifact(tasks.named('sourcesJar'))
         }
     }
@@ -339,6 +343,7 @@ pluginPackaging {
                                'slimjar.dat', 'slimjar-resolutions.dat',
                                'com/volmit/inscribe/libs/slimjar/app/builder/SpigotApplicationBuilder.class', 'com/volmit/inscribe/metrics/Metrics.class']
             forbiddenPrefixes = ['org/bstats/', 'org/bukkit/', 'org/spigotmc/', 'io/papermc/', 'net/minecraft/', 'org/gradle/', 'net/milkbowl/vault/',
+                                 'languages/', 'org/junit/', 'org/mockito/', 'org/assertj/', 'org/mockbukkit/',
                                  'art/arcane/volmit/packaging/', 'art/arcane/volmlib/', 'io/github/slimjar/',
                                  'com/google/gson/', 'com/moandjiezana/toml/', 'net/kyori/',
                                  'com/volmit/inscribe/libs/gson/', 'com/volmit/inscribe/libs/toml/',

@@ -8,8 +8,6 @@ import art.arcane.volmlib.util.localization.TextKey;
 import art.arcane.volmlib.util.localization.TextValue;
 import art.arcane.volmlib.util.localization.TomlLanguageEditor;
 import art.arcane.volmlib.util.localization.TomlLanguageParser;
-import com.sun.net.httpserver.HttpExchange;
-import com.sun.net.httpserver.HttpServer;
 import com.volmit.inscribe.config.ConfigService;
 import com.volmit.inscribe.config.RejectedFileException;
 import com.volmit.inscribe.command.ConfigEditorLayout;
@@ -19,9 +17,14 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
-import java.net.InetSocketAddress;
+import java.io.InputStream;
 import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpHeaders;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.charset.StandardCharsets;
@@ -39,7 +42,10 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.RETURNS_SELF;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.mockStatic;
 import static org.mockito.Mockito.when;
 
 final class LanguageServiceTest {
@@ -50,16 +56,11 @@ final class LanguageServiceTest {
     private JavaPlugin plugin;
     private ConfigService config;
     private LanguageService language;
-    private HttpServer server;
     private final AtomicReference<String> revision = new AtomicReference<>(REVISION_ONE);
     private final Map<String, String> published = new ConcurrentHashMap<>();
 
     @BeforeEach
     void start() throws Exception {
-        server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
-        server.createContext("/api/", this::api);
-        server.createContext("/raw/", this::raw);
-        server.start();
         plugin = mock(JavaPlugin.class);
         when(plugin.getDataFolder()).thenReturn(directory.toFile());
         when(plugin.getLogger()).thenReturn(Logger.getLogger("Inscribe-language-test"));
@@ -78,7 +79,6 @@ final class LanguageServiceTest {
     void stop() {
         language.close();
         config.close();
-        server.stop(0);
     }
 
     @Test
@@ -276,37 +276,38 @@ final class LanguageServiceTest {
         assertEquals("Storm (example)", language.directorResolver().resolve(label));
     }
 
-    private LanguageService service() {
-        URI root = URI.create("http://127.0.0.1:" + server.getAddress().getPort() + "/");
-        return new LanguageService(plugin, config, root.resolve("api/"), root.resolve("raw/"), Duration.ZERO);
+    private LanguageService service() throws IOException, InterruptedException {
+        HttpClient client = mock(HttpClient.class);
+        when(client.send(any(HttpRequest.class), any())).thenAnswer(call -> respond(call.getArgument(0)));
+        HttpClient.Builder builder = mock(HttpClient.Builder.class, RETURNS_SELF);
+        when(builder.build()).thenReturn(client);
+        URI root = URI.create("https://languages.invalid/");
+        try (var clients = mockStatic(HttpClient.class)) {
+            clients.when(HttpClient::newBuilder).thenReturn(builder);
+            return new LanguageService(plugin, config, root.resolve("api/"), root.resolve("raw/"), Duration.ZERO);
+        }
     }
 
-    private void api(HttpExchange exchange) throws IOException {
+    @SuppressWarnings("unchecked")
+    private HttpResponse<InputStream> respond(HttpRequest request) {
+        String path = request.uri().getPath();
         String etag = "\"" + revision.get() + "\"";
-        if (etag.equals(exchange.getRequestHeaders().getFirst("If-None-Match"))) {
-            exchange.sendResponseHeaders(304, -1);
-            exchange.close();
-            return;
+        HttpResponse<InputStream> response = mock(HttpResponse.class);
+        String content;
+        if (path.startsWith("/api/")) {
+            boolean unchanged = request.headers().firstValue("If-None-Match").filter(etag::equals).isPresent();
+            when(response.statusCode()).thenReturn(unchanged ? 304 : 200);
+            content = unchanged ? "" : "[{\"sha\":" + etag + "}]";
+        } else if (path.startsWith("/raw/")) {
+            String[] parts = path.split("/");
+            content = published.get(parts[4] + "/" + parts[parts.length - 1].replace(".toml", ""));
+            when(response.statusCode()).thenReturn(content == null ? 404 : 200);
+        } else {
+            throw new AssertionError("Unexpected request: " + request.uri());
         }
-        exchange.getResponseHeaders().set("ETag", etag);
-        respond(exchange, "[{\"sha\":\"" + revision.get() + "\"}]");
-    }
-
-    private void raw(HttpExchange exchange) throws IOException {
-        String[] parts = exchange.getRequestURI().getPath().split("/");
-        String content = published.get(parts[4] + "/" + parts[parts.length - 1].replace(".toml", ""));
-        if (content == null) {
-            exchange.sendResponseHeaders(404, -1);
-            exchange.close();
-            return;
-        }
-        respond(exchange, content);
-    }
-
-    private static void respond(HttpExchange exchange, String body) throws IOException {
-        byte[] response = body.getBytes(StandardCharsets.UTF_8);
-        exchange.sendResponseHeaders(200, response.length);
-        exchange.getResponseBody().write(response);
-        exchange.close();
+        when(response.headers()).thenReturn(HttpHeaders.of(Map.of("ETag", List.of(etag)), (k, v) -> true));
+        when(response.body()).thenReturn(new ByteArrayInputStream(
+                content == null ? new byte[0] : content.getBytes(StandardCharsets.UTF_8)));
+        return response;
     }
 }

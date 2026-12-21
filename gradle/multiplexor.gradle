@@ -7,12 +7,8 @@ afterEvaluate {
         sourceDependencies: ['volmlib'],
         targets: [[
             id: 'bukkit',
-            tasks: ['build'],
-            arguments: [],
+            tasks: ['check', 'packedJar'],
             java: 25,
-            memoryMiB: 4096,
-            workers: 2,
-            dependsOn: [],
             artifacts: [[
                 path: relativePath(packedArchive),
                 role: 'runtime',
