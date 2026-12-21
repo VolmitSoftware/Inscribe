@@ -30,7 +30,7 @@ tasks.named('slimJar').get()
 
 group = 'com.volmit'
 version = '2.0.0'
-ext.bukkitMinecraftRange = providers.gradleProperty('bukkitMinecraftRange').getOrElse('26.1-26.4')
+ext.bukkitMinecraftRange = providers.gradleProperty('bukkitMinecraftRange').getOrElse('26.1-26.4.1')
 
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(25)
@@ -121,8 +121,8 @@ Map<String, String> additionalApis = [
     Paper261: 'io.papermc.paper:paper-api:26.1.2.build.74-stable',
     Paper263: 'io.papermc.paper:paper-api:26.3.build.277-stable',
     Spigot263: 'org.spigotmc:spigot-api:26.3-R0.1-SNAPSHOT',
-    Paper264: 'io.papermc.paper:paper-api:26.4.build.71-alpha',
-    Spigot264: 'org.spigotmc:spigot-api:26.4-R0.1-SNAPSHOT'
+    Paper264: 'io.papermc.paper:paper-api:26.4.1.build.81-alpha',
+    Spigot264: 'org.spigotmc:spigot-api:26.4.1-R0.1-SNAPSHOT'
 ]
 additionalApis.each { String target, String coordinate ->
     Configuration compatibility = configurations.create("api${target}") {

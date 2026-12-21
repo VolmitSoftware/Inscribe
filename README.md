@@ -4,7 +4,7 @@ Transfer selected enchantments from equipment into a book, then apply enchanted 
 
 ## Requirements
 
-- Minecraft 26.1 through 26.4 on Spigot, Paper, or Folia.
+- Minecraft 26.1 through 26.4.1 on Spigot, Paper, or Folia.
 - Java 25 or newer.
 - Network access for dependency downloads on the first start.
 - Vault and an economy provider, only for money prices.
