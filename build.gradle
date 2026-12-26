@@ -12,7 +12,7 @@ buildscript {
         maven { url = uri('https://jitpack.io') }
     }
     dependencies {
-        classpath('com.github.VolmitSoftware.VolmLib:packaging:master-SNAPSHOT')
+        classpath("com.github.VolmitSoftware.VolmLib:packaging:${gradle.ext.volmLibVersion}")
     }
 }
 
@@ -73,10 +73,7 @@ configurations {
 dependencies {
     compileOnly('org.spigotmc:spigot-api:26.1-R0.1-SNAPSHOT')
     compileOnly('com.github.MilkBowl:VaultAPI:1.7') { transitive = false }
-    implementation(providers.gradleProperty('volmLibCoordinate').orElse('com.github.VolmitSoftware:VolmLib:master-SNAPSHOT').get()) {
-        changing = true
-        transitive = false
-    }
+    implementation("com.github.VolmitSoftware.VolmLib:volmlib-shared:${gradle.ext.volmLibVersion}") { transitive = false }
     implementation('de.crazydev22.slimjar.helper:spigot:2.1.9')
     slimApi('com.google.code.gson:gson:2.10.1')
     slimApi('com.moandjiezana.toml:toml4j:0.7.2')

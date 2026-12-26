@@ -19,10 +19,12 @@ See the [wiki](https://docs.volmitsoftware.com/inscribe), [configuration referen
 
 ## Build
 
-Use Java 25. From the Inscribe repository:
+Use Java 25 (on Windows, `.\gradlew.bat build`):
 
-```powershell
-.\gradlew.bat build buildSwiftSwamp
+```bash
+git clone https://github.com/VolmitSoftware/Inscribe.git
+cd Inscribe
+./gradlew build
 ```
 
-The build resolves local VolmLib automatically and stages the verified distribution as `../BUILDS/Inscribe.jar`. Override the staging directory with `-PbuildsDirectory=<path>`.
+The build stages the verified distribution as `../BUILDS/Inscribe.jar`. Override the staging directory with `-PbuildsDirectory=<path>`. A `VolmLib` checkout beside this folder is used when its `volmLibVersion` is the same as in `gradle.properties` here; another version stops the build. `-PuseLocalVolmLib=false` takes the published VolmLib.
